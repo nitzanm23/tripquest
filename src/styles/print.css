@@ -1,0 +1,163 @@
+/**
+ * TripQuest: print.
+ *
+ * A clean printed itinerary: the workspace is hidden and every day is listed.
+ */
+
+.print-itinerary {
+  display: none;
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --bg: #fff;
+    --surface: #fff;
+    --soft: #f4f4f4;
+    --text: #111;
+    --heading: #111;
+    --muted: #444;
+    --subtle: #555;
+    --line: #ddd;
+    color-scheme: light;
+  }
+
+  .sidebar,
+  .topbar,
+  .right-rail,
+  .hero-actions,
+  .hero-photo-note,
+  .tabs,
+  .day-strip,
+  .button,
+  .check-button,
+  .activity-links,
+  footer,
+  #toast,
+  dialog,
+  .skip {
+    display: none !important;
+  }
+
+  .app-content {
+    margin: 0;
+  }
+
+  main {
+    padding: 0;
+    max-width: none;
+  }
+
+  .page-heading {
+    margin-bottom: 20px;
+  }
+
+  .trip-hero {
+    height: 200px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .hero-copy {
+    left: 25px;
+    bottom: 25px;
+  }
+
+  .hero-copy h2 {
+    font-size: 28px;
+  }
+
+  .hero-copy h2 span {
+    font-size: 22px;
+  }
+
+  .hero-copy p {
+    font-size: 13px;
+  }
+
+  .hero-copy h2,
+  .hero-copy p,
+  .hero-meta,
+  .hero-label {
+    color: white;
+  }
+
+  .planner-grid {
+    display: block;
+  }
+
+  .stats {
+    margin-bottom: 20px;
+  }
+
+  .activity {
+    break-inside: avoid;
+  }
+
+  .activity-card {
+    box-shadow: none;
+  }
+
+  .section-heading p {
+    display: none;
+  }
+
+  .page-heading h1 {
+    font-size: 24px;
+  }
+
+  .itinerary-end {
+    display: none;
+  }
+
+  body {
+    font-size: 12px;
+  }
+}
+
+@media print {
+  .planner-grid {
+    display: none !important;
+  }
+
+  .print-itinerary {
+    display: block;
+  }
+
+  .print-itinerary > h2 {
+    font-size: 20px;
+    margin: 15px 0;
+  }
+
+  .print-day {
+    margin: 22px 0;
+  }
+
+  .print-day h3 {
+    font-size: 16px;
+    border-bottom: 1px solid #ddd;
+    padding: 0 0 8px;
+  }
+
+  .print-day article {
+    break-inside: avoid;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 12px;
+  }
+
+  .print-day article > span {
+    float: right;
+  }
+
+  .print-day p {
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 6px;
+    white-space: pre-line;
+  }
+
+  .print-itinerary > p {
+    white-space: pre-line;
+  }
+}

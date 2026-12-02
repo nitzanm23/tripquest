@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    TripQuest: app shell (portfolio demo).
+    Sections: App root, Shared dialog and toast, No-JavaScript message.
+    Every view is rendered into #app by src/main.ts.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TripQuest is a local-first travel planner: build a day-by-day itinerary, track the budget and expenses, pack the essentials, and check the forecast, even offline. Built with Vite and TypeScript."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>TripQuest | Make Room for Adventure</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="canonical" href="https://nitzanm23.github.io/tripquest/" />
+
+    <!-- Home screen install (Android, iOS); the manifest link is added by vite-plugin-pwa -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TripQuest" />
+    <meta property="og:title" content="TripQuest | Make Room for Adventure" />
+    <meta
+      property="og:description"
+      content="TripQuest is a local-first travel planner: build a day-by-day itinerary, track the budget and expenses, pack the essentials, and check the forecast, even offline. Built with Vite and TypeScript."
+    />
+    <meta property="og:url" content="https://nitzanm23.github.io/tripquest/" />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/tripquest/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="TripQuest planner on desktop and phone, next to the project name and description"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Apply the saved theme before the first paint -->
+    <script>
+      try {
+        var theme = localStorage.getItem("tripquest:theme:v1");
+        document.documentElement.dataset.theme =
+          theme === "dark" || theme === "light"
+            ? theme
+            : matchMedia("(prefers-color-scheme:dark)").matches
+              ? "dark"
+              : "light";
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to planner</a>
+
+    <!-- ========== APP ROOT ========== -->
+    <div id="app"></div>
+
+    <!-- ========== SHARED DIALOG AND TOAST ========== -->
+    <!-- Used by every view: backup import, forms and confirmations, and status messages -->
+    <input
+      id="import-file"
+      type="file"
+      accept="application/json,.json"
+      hidden
+      aria-label="Import TripQuest backup"
+    />
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ========== NO-JAVASCRIPT MESSAGE ========== -->
+    <noscript
+      ><main>
+        <h1>TripQuest needs JavaScript</h1>
+        <p>
+          Please enable JavaScript to use your travel workspace. Your saved
+          trips remain in this browser.
+        </p>
+      </main></noscript
+    >
+
+    <!-- Project script (bundled by Vite) -->
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+# CI/CD for TripQuest
+#
+# On every push to main:  check, build and validate  ->  package dist/  ->  deploy to GitHub Pages
+# On every pull request:  check, build and validate only (nothing is published)
+#
+# One-time setup in the repository: Settings -> Pages -> Source: "GitHub Actions".
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # adds a "Run workflow" button in the Actions tab
+
+# A newer push to a pull request cancels its older check. Runs on main are never cancelled, so a
+# deployment that has started always finishes (GitHub's recommendation for Pages).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+# The site is served from https://nitzanm23.github.io/tripquest/, so every asset URL in the build
+# starts with /tripquest/ (read by vite.config.ts).
+env:
+  DEPLOY_BASE: /tripquest/
+
+jobs:
+  validate:
+    name: Check, build, validate HTML & Lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Type check, ESLint, Prettier, and the unit tests. Any failure stops the deploy.
+      - name: Run checks and tests
+        run: npm run check
+
+      # Builds dist/ and runs scripts/verify-build.mjs, which fails if the app shell, brand assets,
+      # photos, manifest, or service worker are missing.
+      - name: Build
+        run: npm run build
+
+      # Checks the built page against the HTML standard and common accessibility rules. Two purely
+      # stylistic rules (doctype casing, self-closing tags) are turned off in
+      # .github/htmlvalidate.json to match the Prettier formatting used here.
+      - name: Validate HTML
+        run: npx --yes html-validate@11.21.1 --config .github/htmlvalidate.json dist/index.html
+
+      # Serves dist/ with "vite preview" under /tripquest/ and runs Lighthouse 3 times (Chrome is
+      # preinstalled on GitHub's Ubuntu runners). The build fails if Accessibility, Best Practices or
+      # SEO drop below 95; Performance is a warning only. The report link appears in the step log.
+      - name: Run Lighthouse CI
+        run: npx --yes @lhci/cli@0.16.1 autorun --config=.github/lighthouserc.json
+
+      - name: Upload build
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+          retention-days: 1
+
+  package:
+    name: Package site
+    needs: validate # runs only if every validate step passed
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read # let configure-pages read the Pages settings
+    steps:
+      # The exact build that passed the checks above is published; it is not built a second time.
+      - name: Download build
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  # Deploying in its own job means a failed deploy can be re-run on its own: the uploaded site is
+  # reused instead of being uploaded a second time.
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # publish to GitHub Pages
+      id-token: write # prove to Pages that this run comes from this repository
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # One deployment at a time; a deployment that has started is never cancelled.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

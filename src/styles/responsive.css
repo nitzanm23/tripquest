@@ -1,0 +1,1439 @@
+/**
+ * TripQuest: responsive.
+ *
+ * Layout changes for tablets and phones, including the navigation drawer.
+ */
+
+@media (min-width: 1550px) {
+  :root {
+    --sidebar-width: 265px;
+  }
+
+  main {
+    padding: 45px 50px 0;
+  }
+
+  .topbar {
+    padding: 0 50px;
+  }
+
+  .trip-hero {
+    height: 315px;
+  }
+
+  .hero-copy {
+    left: 40px;
+    bottom: 40px;
+  }
+
+  .hero-copy h2 {
+    font-size: 3rem;
+  }
+
+  .planner-grid {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 35px;
+  }
+
+  .activity-card {
+    padding: 22px;
+  }
+
+  .stats {
+    padding: 26px 0;
+  }
+
+  .panel {
+    padding: 24px;
+  }
+
+  .sidebar {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --sidebar-width: 220px;
+  }
+
+  .sidebar {
+    padding: 27px 16px 0;
+  }
+
+  .brand {
+    font-size: 1.5rem;
+    margin-left: 5px;
+  }
+
+  .brand img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .nav-item {
+    padding-left: 10px;
+    gap: 9px;
+    font-size: 0.75rem;
+  }
+
+  .sidebar-label {
+    margin-left: 10px;
+  }
+
+  .sidebar-trip {
+    gap: 8px;
+  }
+
+  .sidebar-trip img {
+    width: 33px;
+    height: 39px;
+  }
+
+  .sidebar-trip strong {
+    font-size: 0.75rem;
+  }
+
+  .sidebar-trip small {
+    font-size: 0.75rem;
+  }
+
+  .sidebar-bottom > strong {
+    font-size: 0.8125rem;
+  }
+
+  .topbar {
+    padding: 0 26px;
+  }
+
+  main {
+    padding: 31px 26px 0;
+  }
+
+  .planner-grid {
+    grid-template-columns: minmax(0, 1fr) 265px;
+    gap: 22px;
+  }
+
+  .stats > div {
+    padding: 0 18px;
+    gap: 11px;
+  }
+
+  .stats .stat-icon {
+    width: 34px;
+    height: 34px;
+    padding: 8px;
+  }
+
+  .stats strong {
+    font-size: 1.3rem;
+  }
+
+  .stats strong > span {
+    font-size: 0.75rem;
+  }
+
+  .tabs {
+    gap: 20px;
+  }
+
+  .tabs > button {
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+
+  .tabs > button svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .activity {
+    gap: 12px;
+  }
+
+  .activity-card {
+    padding: 17px 13px;
+    gap: 10px;
+  }
+
+  .activity-icon {
+    width: 31px;
+    height: 31px;
+  }
+
+  .activity-copy h4 {
+    font-size: 0.875rem;
+  }
+
+  .save-status {
+    margin-right: 5px;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .save-status span {
+    display: none;
+  }
+
+  .destination-grid,
+  .trip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-copy h2 {
+    font-size: 2.25rem;
+  }
+
+  .hero-copy h2 > span {
+    font-size: 1.5rem;
+  }
+
+  .hero-meta {
+    gap: 15px;
+  }
+
+  .hero-copy {
+    left: 28px;
+    bottom: 31px;
+  }
+
+  .hero-photo-note {
+    max-width: 220px;
+    text-align: right;
+    line-height: 1.8;
+    font-size: 0.75rem;
+  }
+
+  .footer-actions {
+    gap: 13px;
+  }
+}
+
+@media (max-width: 1000px) {
+  :root {
+    --sidebar-width: 195px;
+  }
+
+  .sidebar {
+    padding: 25px 12px 0;
+  }
+
+  .brand {
+    font-size: 1.35rem;
+    gap: 7px;
+    letter-spacing: -0.9px;
+  }
+
+  .brand img {
+    width: 31px;
+    height: 31px;
+  }
+
+  .sidebar-label {
+    font-size: 0.75rem;
+    letter-spacing: 1.3px;
+  }
+
+  .nav-item {
+    font-size: 0.75rem;
+    padding: 12px 9px;
+    gap: 8px;
+  }
+
+  .nav-item svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sidebar-trip small {
+    font-size: 0.75rem;
+  }
+
+  .new-trip-button {
+    font-size: 0.75rem;
+  }
+
+  .planner-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .right-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  .weather-panel {
+    grid-row: span 2;
+  }
+
+  .local-note {
+    grid-column: 1/-1;
+    justify-content: start;
+  }
+
+  .tabs {
+    gap: 30px;
+  }
+
+  .tabs > button {
+    font-size: 0.875rem;
+  }
+
+  .tabs > button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .activity-card {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .activity-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .activity h4 {
+    font-size: 1rem;
+  }
+
+  .activity p {
+    font-size: 0.8125rem;
+  }
+
+  .activity-links a,
+  .activity-links .text-button {
+    font-size: 0.75rem;
+  }
+
+  .activity-time {
+    font-size: 0.75rem;
+  }
+
+  .hero-meta {
+    font-size: 0.75rem;
+    gap: 12px;
+  }
+
+  .hero-copy h2 > span {
+    font-size: 1.375rem;
+  }
+
+  .hero-copy {
+    left: 25px;
+  }
+
+  .hero-copy h2 {
+    font-size: 2.1rem;
+  }
+
+  .page-heading {
+    gap: 15px;
+  }
+
+  .page-heading .button {
+    font-size: 0.75rem;
+    padding: 12px 13px;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .stats > div {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .stats .stat-icon {
+    display: none;
+  }
+
+  .stats small {
+    font-size: 0.75rem;
+  }
+
+  .stats strong {
+    font-size: 1.35rem;
+  }
+
+  .hero-actions {
+    right: 17px;
+    top: 17px;
+  }
+
+  .hero-photo-note {
+    font-size: 0.75rem;
+  }
+
+  .trip-duration {
+    font-size: 0.75rem;
+  }
+
+  .trip-grid {
+    gap: 17px;
+  }
+
+  .saved-trip-info {
+    padding: 17px;
+  }
+
+  .trip-card-meta {
+    font-size: 0.75rem;
+  }
+
+  .destination-info {
+    padding: 17px;
+  }
+
+  .destination-info p {
+    font-size: 0.8125rem;
+  }
+
+  .sidebar-bottom {
+    padding-top: 35px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --sidebar-width: 0px;
+  }
+
+  .sidebar {
+    width: 255px;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    z-index: 30;
+    box-shadow: 0 10px 60px #0003;
+    padding: 27px 20px 0;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar .brand {
+    font-size: 1.6rem;
+    margin-bottom: 38px;
+  }
+
+  .sidebar .brand img {
+    width: 37px;
+    height: 37px;
+  }
+
+  .sidebar .sidebar-label {
+    font-size: 0.75rem;
+  }
+
+  .sidebar .nav-item {
+    font-size: 0.875rem;
+    padding: 14px 12px;
+  }
+
+  .sidebar .sidebar-trip strong {
+    font-size: 0.875rem;
+  }
+
+  .sidebar .sidebar-trip small {
+    font-size: 0.75rem;
+  }
+
+  .sidebar .new-trip-button {
+    font-size: 0.875rem;
+  }
+
+  .sidebar .sidebar-trip img {
+    width: 39px;
+    height: 43px;
+  }
+
+  .sidebar-bottom > strong {
+    font-size: 0.9375rem;
+  }
+
+  .sidebar-bottom > p {
+    font-size: 0.8125rem;
+  }
+
+  .profile-button strong {
+    font-size: 0.875rem;
+  }
+
+  .profile-button small {
+    font-size: 0.75rem;
+  }
+
+  .mobile-close {
+    position: absolute;
+    top: 15px;
+    right: 10px;
+    display: inline-flex;
+  }
+
+  .sidebar-scrim {
+    position: fixed;
+    inset: 0;
+    background: #071d1770;
+    backdrop-filter: blur(3px);
+    display: block;
+    z-index: 25;
+  }
+
+  .app-content {
+    margin-left: 0;
+  }
+
+  .mobile-menu {
+    display: inline-flex;
+    margin-left: -8px;
+    margin-right: 1px;
+  }
+
+  .mobile-menu svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .topbar {
+    height: 70px;
+    padding: 0 22px;
+  }
+
+  .breadcrumbs {
+    gap: 9px;
+    font-size: 0.75rem;
+  }
+
+  .header-divider {
+    margin: 0 5px;
+  }
+
+  .save-status {
+    display: none;
+  }
+
+  .header-actions .icon-button {
+    min-width: 33px;
+  }
+
+  .header-actions .icon-button svg {
+    width: 18px;
+  }
+
+  .avatar-small {
+    margin-left: 7px;
+    width: 29px;
+    height: 29px;
+    min-height: 29px;
+  }
+
+  main {
+    padding: 30px 22px 0;
+  }
+
+  .page-heading {
+    margin-bottom: 25px;
+  }
+
+  .page-heading .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 1.3px;
+  }
+
+  .page-heading h1 {
+    font-size: 1.9rem;
+  }
+
+  .page-heading > div > p {
+    font-size: 0.8125rem;
+  }
+
+  .page-heading .button {
+    font-size: 0.75rem;
+    padding: 11px 12px;
+    min-height: 40px;
+  }
+
+  .trip-hero {
+    height: 280px;
+  }
+
+  .hero-copy {
+    left: 26px;
+    bottom: 32px;
+  }
+
+  .hero-copy h2 {
+    font-size: 2.5rem;
+  }
+
+  .hero-copy h2 > span {
+    font-size: 1.75rem;
+  }
+
+  .hero-meta {
+    font-size: 0.75rem;
+    gap: 18px;
+  }
+
+  .hero-copy > p {
+    font-size: 0.875rem;
+  }
+
+  .stats small {
+    font-size: 0.75rem;
+  }
+
+  .stats strong {
+    font-size: 1.5rem;
+  }
+
+  .stats strong > span {
+    font-size: 0.75rem;
+  }
+
+  .stats > div {
+    padding: 0 19px;
+  }
+
+  .stats {
+    margin-bottom: 28px;
+  }
+
+  .planner-grid {
+    gap: 28px;
+  }
+
+  .tabs {
+    gap: 35px;
+  }
+
+  .tabs > button {
+    font-size: 0.875rem;
+  }
+
+  .hero-photo-note {
+    font-size: 0.75rem;
+    max-width: 300px;
+  }
+
+  .weather-current > strong {
+    font-size: 2.2rem;
+  }
+
+  .weather-current strong small {
+    font-size: 0.75rem;
+  }
+
+  .weather-current > span {
+    font-size: 0.75rem;
+  }
+
+  .forecast-days small {
+    font-size: 0.75rem;
+  }
+
+  .forecast-days strong {
+    font-size: 0.75rem;
+  }
+
+  .budget-number small {
+    font-size: 0.75rem;
+  }
+
+  .budget-caption {
+    font-size: 0.75rem;
+  }
+
+  .data-stamp {
+    font-size: 0.75rem;
+  }
+
+  .panel-heading h3 {
+    font-size: 0.875rem;
+  }
+
+  .converter .button {
+    font-size: 0.875rem;
+  }
+
+  .currency-target {
+    font-size: 0.8125rem;
+  }
+
+  .conversion-result {
+    font-size: 0.75rem;
+  }
+
+  .local-note {
+    justify-content: center;
+  }
+
+  .local-note > span {
+    font-size: 0.8125rem;
+  }
+
+  .local-note small {
+    font-size: 0.75rem;
+  }
+
+  .trip-toolbar > span {
+    font-size: 0.75rem;
+  }
+
+  .page-heading > .button {
+    flex-shrink: 0;
+  }
+
+  .destination-card > img {
+    height: 170px;
+  }
+
+  footer {
+    font-size: 0.75rem;
+  }
+
+  .form-columns:first-child {
+    grid-template-columns: 3fr 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .topbar {
+    padding: 0 17px;
+    height: 66px;
+  }
+
+  .breadcrumbs {
+    gap: 7px;
+    font-size: 0.75rem;
+  }
+
+  .breadcrumbs > span {
+    display: none;
+  }
+
+  .breadcrumbs > svg {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 2px;
+  }
+
+  .header-divider {
+    margin: 0 4px;
+  }
+
+  .header-actions .icon-button {
+    min-width: 32px;
+  }
+
+  .avatar-small {
+    margin-left: 5px;
+  }
+
+  main {
+    padding: 25px 17px 0;
+  }
+
+  .page-heading {
+    align-items: end;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .page-heading h1 {
+    font-size: 1.7rem;
+    letter-spacing: -1px;
+  }
+
+  .page-heading .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 1.1px;
+    line-height: 1.7;
+    max-width: 220px;
+    margin-bottom: 8px;
+  }
+
+  .page-heading > div > p {
+    font-size: 0.75rem;
+    max-width: 220px;
+    line-height: 1.8;
+    margin-top: 7px;
+  }
+
+  .page-heading .button {
+    font-size: 0.75rem;
+    padding: 10px;
+    gap: 5px;
+    min-height: 38px;
+  }
+
+  .page-heading .button svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .trip-hero {
+    height: 285px;
+    border-radius: 12px;
+  }
+
+  .hero-copy {
+    left: 21px;
+    right: 18px;
+    bottom: 35px;
+  }
+
+  .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.9px;
+    margin-bottom: 13px;
+    padding: 6px 8px;
+    max-width: 95%;
+  }
+
+  .hero-label svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .hero-copy h2 {
+    font-size: 2.125rem;
+    line-height: 1.25;
+  }
+
+  .hero-copy h2 > span {
+    font-size: 1.375rem;
+  }
+
+  .hero-copy > p {
+    font-size: 0.75rem;
+    margin-top: 7px;
+  }
+
+  .hero-meta {
+    font-size: 0.75rem;
+    gap: 9px;
+    row-gap: 10px;
+    margin-top: 17px;
+  }
+
+  .hero-meta svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .hero-actions {
+    right: 14px;
+    top: 14px;
+    gap: 6px;
+  }
+
+  .hero-button {
+    font-size: 0.75rem;
+    min-height: 31px;
+    padding: 7px 10px;
+  }
+
+  .hero-more {
+    min-width: 31px;
+    min-height: 31px;
+  }
+
+  .hero-photo-note {
+    font-size: 0.75rem;
+    right: 12px;
+    bottom: 9px;
+    max-width: 95%;
+  }
+
+  .stats {
+    padding: 18px 0;
+    margin-top: 14px;
+    margin-bottom: 25px;
+    grid-template-columns: 1fr 1fr 1.25fr;
+  }
+
+  .stats > div {
+    padding: 0 9px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .stats small {
+    font-size: 0.75rem;
+    line-height: 1.8;
+    margin-bottom: 4px;
+  }
+
+  .stats strong {
+    font-size: 1.25rem;
+    letter-spacing: -0.4px;
+  }
+
+  .stats strong > span {
+    font-size: 0.75rem;
+    line-height: 1.7;
+    margin-top: 4px;
+  }
+
+  .tabs {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .tabs > button {
+    font-size: 0.75rem;
+    gap: 5px;
+    padding-bottom: 15px;
+  }
+
+  .tabs > button svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .tab-count {
+    display: none;
+  }
+
+  .day-strip {
+    gap: 8px;
+    margin: 20px 0 22px;
+  }
+
+  .day {
+    flex-basis: 78px;
+    min-height: 97px;
+  }
+
+  .day small {
+    font-size: 0.75rem;
+  }
+
+  .day > span {
+    font-size: 0.75rem;
+  }
+
+  .day strong {
+    font-size: 1rem;
+  }
+
+  .section-heading {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .section-heading h3 {
+    font-size: 1rem;
+  }
+
+  .section-heading h3 > span {
+    font-size: 0.75rem;
+    margin-left: 7px;
+  }
+
+  .section-heading p {
+    font-size: 0.75rem;
+    line-height: 1.8;
+    max-width: 215px;
+  }
+
+  .section-heading .button {
+    font-size: 0.75rem;
+    padding: 9px;
+    gap: 5px;
+    min-height: 36px;
+  }
+
+  .section-heading .button svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .activity {
+    gap: 9px;
+    padding-bottom: 13px;
+  }
+
+  .activity-time {
+    width: 32px;
+    font-size: 0.75rem;
+    padding-top: 19px;
+  }
+
+  .activity-time:after {
+    left: 13px;
+  }
+
+  .activity-time > span {
+    left: 11px;
+  }
+
+  .activity-card {
+    padding: 16px 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .activity-icon {
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+  }
+
+  .activity-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .activity-copy {
+    flex-basis: calc(100% - 42px);
+  }
+
+  .category-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.9px;
+  }
+
+  .activity h4 {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .activity p {
+    font-size: 0.75rem;
+    line-height: 1.9;
+    margin-top: 5px;
+  }
+
+  .activity-links {
+    gap: 15px;
+    margin-top: 10px;
+  }
+
+  .activity-links a,
+  .activity-links .text-button {
+    font-size: 0.75rem;
+  }
+
+  .activity-end {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-left: 39px;
+    margin-top: 0;
+    gap: 10px;
+  }
+
+  .activity-end > strong {
+    font-size: 0.75rem;
+  }
+
+  .check-button {
+    width: 26px;
+    height: 26px;
+  }
+
+  .itinerary-end {
+    font-size: 0.75rem;
+    line-height: 1.8;
+    padding: 8px 5px;
+    gap: 7px;
+  }
+
+  .itinerary-end svg {
+    width: 16px;
+  }
+
+  .right-rail {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .weather-panel {
+    grid-row: auto;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+
+  .panel-heading h3 {
+    font-size: 0.875rem;
+  }
+
+  .weather-current {
+    justify-content: center;
+    padding: 25px 0;
+  }
+
+  .weather-current > span {
+    margin-left: 20px;
+    text-align: left;
+  }
+
+  .weather-current > svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .forecast-days {
+    justify-content: space-around;
+  }
+
+  .forecast-days small {
+    font-size: 0.75rem;
+  }
+
+  .forecast-days strong {
+    font-size: 0.8125rem;
+  }
+
+  .data-stamp {
+    font-size: 0.75rem;
+  }
+
+  .weather-refresh {
+    font-size: 0.75rem;
+  }
+
+  .budget-number {
+    font-size: 1.75rem;
+  }
+
+  .budget-number small {
+    font-size: 0.8125rem;
+  }
+
+  .budget-caption {
+    font-size: 0.75rem;
+  }
+
+  .currency-input select,
+  .currency-target select {
+    font-size: 0.875rem;
+  }
+
+  .currency-input select {
+    width: 92px;
+  }
+
+  .currency-target {
+    font-size: 0.8125rem;
+  }
+
+  .conversion-result {
+    font-size: 0.75rem;
+  }
+
+  .conversion-result small {
+    font-size: 0.75rem;
+  }
+
+  .local-note {
+    grid-column: auto;
+  }
+
+  .local-note small {
+    font-size: 0.75rem;
+  }
+
+  .destination-grid,
+  .trip-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .destination-card > img {
+    height: 220px;
+  }
+
+  .destination-info,
+  .saved-trip-info {
+    padding: 21px;
+  }
+
+  .destination-info > small,
+  .saved-trip-info > small {
+    font-size: 0.75rem;
+  }
+
+  .destination-info h2,
+  .saved-trip-info h2 {
+    font-size: 1.6rem;
+  }
+
+  .destination-info p,
+  .saved-trip-info > p {
+    font-size: 0.875rem;
+  }
+
+  .destination-info .button {
+    font-size: 0.875rem;
+  }
+
+  .trip-cover-button {
+    height: 210px;
+  }
+
+  .trip-card-meta,
+  .trip-card-bottom {
+    font-size: 0.8125rem;
+  }
+
+  .trip-toolbar {
+    gap: 15px;
+  }
+
+  .trip-toolbar > span {
+    font-size: 0.75rem;
+  }
+
+  .trip-toolbar input {
+    font-size: 0.8125rem;
+  }
+
+  .discover-intro {
+    padding: 18px;
+    align-items: start;
+    font-size: 0.8125rem;
+  }
+
+  .discover-intro svg {
+    width: 23px;
+    height: 23px;
+    margin-top: 4px;
+  }
+
+  .image-note {
+    font-size: 0.75rem;
+  }
+
+  .budget-summary {
+    gap: 10px;
+  }
+
+  .budget-summary > div {
+    padding: 17px;
+  }
+
+  .budget-summary span {
+    font-size: 0.75rem;
+  }
+
+  .budget-summary strong {
+    font-size: 1.25rem;
+  }
+
+  .expense-list {
+    padding: 3px 16px;
+  }
+
+  .expense-row {
+    font-size: 0.8125rem;
+    gap: 11px;
+  }
+
+  .expense-total {
+    font-size: 0.875rem;
+  }
+
+  .inline-form {
+    gap: 8px;
+  }
+
+  .inline-form input {
+    font-size: 0.8125rem;
+    padding: 12px;
+  }
+
+  .inline-form .button {
+    padding: 12px;
+    font-size: 0.8125rem;
+  }
+
+  .packing-item {
+    padding: 10px 12px;
+  }
+
+  .packing-item label {
+    font-size: 0.8125rem;
+  }
+
+  .form-footer {
+    align-items: start;
+    gap: 15px;
+  }
+
+  .form-footer small {
+    font-size: 0.75rem;
+  }
+
+  .form-footer .button {
+    font-size: 0.75rem;
+    padding: 10px 12px;
+  }
+
+  .notice {
+    padding: 14px;
+    font-size: 0.75rem;
+  }
+
+  .notice.warning {
+    flex-wrap: wrap;
+  }
+
+  .notice.warning span {
+    flex-basis: calc(100% - 30px);
+  }
+
+  .notice.warning .text-button {
+    margin-left: 27px;
+    font-size: 0.75rem;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+    gap: 8px;
+    padding: 26px 0 20px;
+  }
+
+  .footer-brand {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+
+  footer .text-button {
+    font-size: 0.75rem;
+  }
+
+  #toast {
+    left: 50%;
+    width: calc(100vw - 30px);
+    font-size: 0.75rem;
+    padding: 12px 14px;
+    gap: 13px;
+  }
+
+  .empty-state {
+    padding: 35px 20px;
+  }
+
+  .empty-state h3 {
+    font-size: 1.0625rem;
+  }
+
+  .empty-state p {
+    font-size: 0.8125rem;
+  }
+
+  dialog,
+  dialog.dialog-wide {
+    padding: 23px;
+    width: calc(100% - 24px);
+    max-height: 92dvh;
+  }
+
+  .dialog-heading {
+    gap: 13px;
+  }
+
+  .dialog-heading h2 {
+    font-size: 1.375rem;
+  }
+
+  .dialog-heading .eyebrow {
+    font-size: 0.75rem;
+  }
+
+  .form-columns,
+  .form-columns:first-child {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .form-columns:first-child {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .form-columns input {
+    font-size: 0.8125rem;
+    padding: 12px 8px;
+  }
+
+  .cover-choices {
+    gap: 8px;
+  }
+
+  .cover-choice img {
+    height: 56px;
+  }
+
+  .cover-choice > span {
+    font-size: 0.75rem;
+  }
+
+  .dialog-footer {
+    gap: 10px;
+  }
+
+  .dialog-footer > span {
+    font-size: 0.75rem;
+  }
+
+  .dialog-footer .button {
+    font-size: 0.8125rem;
+    padding: 11px 13px;
+  }
+
+  .theme-choices {
+    gap: 7px;
+  }
+
+  .theme-choices label > span {
+    font-size: 0.75rem;
+    gap: 7px;
+    padding: 15px 7px;
+  }
+
+  .profile-explanation {
+    font-size: 0.8125rem;
+  }
+
+  .options-list > button {
+    font-size: 0.875rem;
+    padding: 14px 9px;
+  }
+
+  .options-list span {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

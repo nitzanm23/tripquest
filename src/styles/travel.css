@@ -1,0 +1,538 @@
+/**
+ * TripQuest: travel features.
+ *
+ * Brand wordmark, account dialog, routes, activity ordering, expenses, maps, and install help.
+ */
+
+/* ========== BRAND ========== */
+.brand-full {
+  display: block;
+  width: 180px;
+  height: 37px;
+  background: url("/brand/logo.svg") left center / contain no-repeat;
+}
+
+:root[data-theme="dark"] .brand-full {
+  background-image: url("/brand/logo-dark.svg");
+}
+
+:root[data-theme="dark"] .about-content > img,
+:root[data-theme="dark"] .auth-brand img {
+  content: url("/brand/logo-dark.svg");
+  filter: none;
+}
+
+/* ========== ACCOUNT DIALOG ========== */
+.auth-brand {
+  margin: 0 0 18px;
+}
+
+.auth-description,
+.auth-note {
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.auth-note {
+  font-size: 0.75rem;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+dialog label.remember-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  font-weight: 450;
+}
+
+.remember-field input {
+  width: 18px;
+  min-height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--subtle);
+  margin: 18px 0;
+  font-size: 0.75rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+#switch-auth {
+  margin-top: 12px;
+}
+
+/* ========== ROUTE ========== */
+.route-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin: 22px 0 0;
+}
+
+.route-summary > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.route-summary strong {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.route-summary small {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.route-summary svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.route-stops {
+  display: grid;
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.route-stops > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: var(--soft);
+  padding: 13px 16px;
+  border-radius: 9px;
+}
+
+.route-stops strong {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.route-stops small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ========== ACTIVITY ORDERING ========== */
+.activity-order {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.activity-order button,
+.drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  color: var(--muted);
+  background: var(--soft);
+}
+
+.activity-order button:hover {
+  color: var(--accent);
+  background: var(--soft-accent);
+}
+
+.activity-order button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.activity-order svg {
+  width: 15px;
+  height: 15px;
+}
+
+.activity-order button:nth-child(2) svg,
+.activity-order button:nth-child(3) svg {
+  transform: rotate(90deg);
+}
+
+.drag-handle {
+  cursor: grab;
+  background: transparent;
+}
+
+.activity.dragging {
+  opacity: 0.45;
+}
+
+.activity[draggable="true"] {
+  cursor: grab;
+}
+
+.activity button,
+.activity a {
+  cursor: pointer;
+}
+
+/* ========== EXPENSES ========== */
+.expense-ledger {
+  margin-top: 35px;
+}
+
+.expense-records {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.expense-records > button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 17px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.expense-records > button:hover {
+  border-color: var(--accent);
+}
+
+.expense-records > button > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--soft-accent);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.expense-records svg {
+  width: 17px;
+  height: 17px;
+}
+
+.expense-records > button > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.expense-records strong {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.expense-records small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.expense-records > button > strong {
+  white-space: nowrap;
+}
+
+/* ========== MAPS ========== */
+.map-shell {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#trip-map {
+  height: 420px;
+  width: 100%;
+  z-index: 0;
+}
+
+.map-status {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.8;
+  padding: 12px 15px;
+}
+
+.leaflet-container {
+  background: #d9e4ef;
+  font-family: "Manrope Variable", system-ui, sans-serif;
+}
+
+.leaflet-container a {
+  color: #1d4ed8;
+}
+
+.leaflet-control-attribution {
+  font-size: 11px;
+}
+
+.trip-map-pin {
+  background: none;
+  border: 0;
+}
+
+.trip-map-pin > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  color: white;
+  background: #2563eb;
+  box-shadow: 0 2px 8px #0b163055;
+  border: 2px solid white;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.trip-map-pin .coral {
+  background: #c5412e;
+}
+
+.trip-map-pin > span {
+  transform: none;
+  border-radius: 50%;
+}
+
+.map-activity-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.map-activity-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 13px;
+  background: var(--surface);
+}
+
+.map-activity-list button:hover {
+  border-color: var(--accent);
+}
+
+.map-activity-list span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--soft-accent);
+  flex-shrink: 0;
+  font-size: 0.75rem;
+}
+
+.map-activity-list strong {
+  font-size: 0.875rem;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.map-activity-list small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.location-field {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 18px;
+}
+
+.location-field legend {
+  font-size: 0.875rem;
+  font-weight: 650;
+  padding: 0 7px;
+}
+
+.location-field > label {
+  display: block;
+  font-size: 0.8125rem;
+  margin: 8px 0 16px;
+}
+
+.location-field .form-columns {
+  grid-template-columns: 1fr 1fr;
+}
+
+#activity-map {
+  height: 240px;
+  margin-top: 14px;
+  border-radius: 8px;
+  z-index: 0;
+}
+
+#activity-map[hidden] {
+  display: none;
+}
+
+/* ========== INSTALL HELP ========== */
+.install-steps {
+  padding: 15px 0 0 23px;
+  font-size: 0.875rem;
+  line-height: 1.9;
+  color: var(--text);
+}
+
+.install-steps li {
+  padding-left: 4px;
+  margin-bottom: 10px;
+}
+
+.install-help {
+  padding: 15px 18px;
+  background: var(--soft);
+  border-radius: 10px;
+  margin: 18px 0;
+  font-size: 0.8125rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  #trip-map {
+    height: 340px;
+  }
+
+  .route-summary {
+    padding: 12px;
+  }
+
+  .route-summary small {
+    display: none;
+  }
+
+  .expense-records > button {
+    gap: 10px;
+    padding: 13px;
+    flex-wrap: wrap;
+  }
+
+  .map-activity-list small {
+    max-width: 65px;
+    text-align: right;
+  }
+
+  .activity-order button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .location-field {
+    padding: 12px;
+  }
+}
+
+@media print {
+  .activity-order,
+  .route-summary button,
+  .map-shell,
+  .map-activity-list {
+    display: none !important;
+  }
+}
+
+/* ========== PROFILE AND WELCOME ========== */
+.order-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 12px 0 18px;
+}
+
+.profile-button > span:nth-child(2) {
+  min-width: 0;
+}
+
+.profile-button small {
+  overflow-wrap: anywhere;
+}
+
+.welcome-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 30px;
+  text-align: center;
+  background: var(--bg);
+}
+
+.welcome-screen h1 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.welcome-screen p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 460px;
+}
+
+:root[data-theme="dark"] .welcome-screen img {
+  content: url("/brand/logo-dark.svg");
+}
+
+.route-stop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.route-stops > div > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
