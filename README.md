@@ -130,7 +130,7 @@ npm test
 
 ## 🧰 Tech Stack
 
-- **TypeScript 5.9 (strict)** and **Vite 7:** no UI framework; views are escaped template strings
+- **TypeScript 6.0 (strict)** and **Vite 8:** no UI framework; views are escaped template strings
 - **Zod 4:** schemas for saved data, backups, and API responses
 - **Leaflet 1.9** with OpenStreetMap tiles
 - **vite-plugin-pwa (Workbox):** manifest, precached app shell, update prompt
