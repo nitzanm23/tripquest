@@ -23,8 +23,8 @@ import {
   Compass,
   Copy,
   Download,
+  Earth,
   Ellipsis,
-  Globe2,
   Heart,
   House,
   Image,
@@ -36,7 +36,6 @@ import {
   MapPin,
   Menu,
   Moon,
-  MoreHorizontal,
   Pencil,
   Plane,
   Plus,
@@ -47,7 +46,7 @@ import {
   Snowflake,
   Sparkles,
   Sun,
-  Trash2,
+  Trash,
   Upload,
   Users,
   Utensils,
@@ -77,8 +76,8 @@ const nodes: Record<string, IconNode> = {
   compass: Compass,
   copy: Copy,
   download: Download,
-  more: MoreHorizontal,
-  globe: Globe2,
+  more: Ellipsis,
+  globe: Earth,
   heart: Heart,
   house: House,
   image: Image,
@@ -100,7 +99,7 @@ const nodes: Record<string, IconNode> = {
   snow: Snowflake,
   sparkles: Sparkles,
   sun: Sun,
-  trash: Trash2,
+  trash: Trash,
   upload: Upload,
   users: Users,
   food: Utensils,
@@ -116,19 +115,14 @@ const nodes: Record<string, IconNode> = {
 /** An icon as inline SVG markup, hidden from screen readers. */
 export function icon(name: string, className = ""): string {
   const node = nodes[name] ?? Compass;
-  return createElement([
-    node[0],
-    {
-      ...node[1],
-      width: 20,
-      height: 20,
-      "stroke-width": 1.7,
-      "aria-hidden": "true",
-      class: className,
-      focusable: "false",
-    },
-    node[2],
-  ]).outerHTML;
+  return createElement(node, {
+    width: 20,
+    height: 20,
+    "stroke-width": 1.7,
+    "aria-hidden": "true",
+    class: className,
+    focusable: "false",
+  }).outerHTML;
 }
 
 /** Icon for each activity and expense category. */
