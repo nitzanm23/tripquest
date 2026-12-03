@@ -1,9 +1,25 @@
+# Operating system files
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dependencies and build output
 node_modules/
 dist/
-*.log
 coverage/
+.lighthouseci/
+
+# Local environment, logs, and temporary files
 .env
 .env.*
 !.env.example
-.DS_Store
-.lighthouseci/
+*.log
+*.tmp
