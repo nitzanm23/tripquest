@@ -6,7 +6,7 @@
  */
 
 import { registerSW } from "virtual:pwa-register";
-import { openDialog } from "../ui/dialogs";
+import { confirmDialog, openDialog } from "../ui/dialogs";
 
 // --- State ---
 let installEvent: BeforeInstallPromptEvent | null = null;
@@ -43,13 +43,17 @@ export function setupPWA(callback: typeof notify): void {
           {
             label: "Update",
             run: () => {
-              if (
-                !document.querySelector("dialog[open]") &&
-                window.confirm(
-                  "Reload TripQuest now? Save any unsaved notes or form edits first.",
-                )
-              )
-                void update(true);
+              // The update reloads the page, and the shared dialog may hold an unsaved form
+              if (document.querySelector("dialog[open]")) {
+                notify("Close the open form first, then choose Update again.");
+                return;
+              }
+              confirmDialog(
+                "Update TripQuest now?",
+                "TripQuest reloads to update. Save any unsaved notes or form edits first.",
+                "Update now",
+                () => void update(true),
+              );
             },
           },
         );
