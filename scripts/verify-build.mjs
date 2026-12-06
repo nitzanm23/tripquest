@@ -53,6 +53,13 @@ assert.ok(
   "index.html lost its manifest link",
 );
 
+// --- Service worker ---
+// The app shell answers page addresses only; sitemap.xml and other files must come from the server
+assert.ok(
+  readFileSync("dist/sw.js", "utf8").includes("denylist"),
+  "The service worker would answer sitemap.xml with the app shell",
+);
+
 // --- Destination photos ---
 // Every photo listed in the credits must ship, so the About dialog never links to a missing file.
 const sources = JSON.parse(readFileSync("dist/image-sources.json", "utf8"));

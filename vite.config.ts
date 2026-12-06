@@ -61,6 +61,8 @@ export default defineConfig({
         ],
         maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
         navigateFallback: "index.html",
+        // Files opened directly, such as sitemap.xml, come from the server, not the app shell
+        navigateFallbackDenylist: [/\/[^/?]+\.[^/?]+$/],
         cleanupOutdatedCaches: true,
       },
     }),
