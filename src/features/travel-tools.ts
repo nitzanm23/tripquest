@@ -440,7 +440,7 @@ export function createTravelTools(ctx: Context) {
       /* HTML */ `<form id="photo-form">
         <label
           >Choose a photo<input
-            name="photo"
+            name="cover"
             type="file"
             accept="image/jpeg,image/png,image/webp"
             required
@@ -462,7 +462,7 @@ export function createTravelTools(ctx: Context) {
     d.querySelector<HTMLFormElement>("#photo-form")!.onsubmit = (event) => {
       event.preventDefault();
       const form = event.currentTarget as HTMLFormElement;
-      const file = new FormData(form).get("photo");
+      const file = new FormData(form).get("cover");
       if (!(file instanceof File) || !file.size) return;
       const button = form.querySelector<HTMLButtonElement>(
         'button[type="submit"],button.primary',

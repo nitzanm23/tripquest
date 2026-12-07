@@ -189,6 +189,7 @@ export function tripForm(trip?: Trip, preset?: string): HTMLDialogElement {
         <label
           >Trip name<input
             name="name"
+            autocomplete="off"
             maxlength="100"
             required
             value="${e(name)}"
@@ -424,6 +425,7 @@ export function profileForm(profile: Profile): HTMLDialogElement {
         <label
           >What should we call you?<input
             name="name"
+            autocomplete="nickname"
             maxlength="50"
             value="${e(profile.name)}"
             placeholder="Traveler" /></label

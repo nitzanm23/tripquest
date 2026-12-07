@@ -616,6 +616,8 @@ function packing(t: Trip): string {
                     <label
                       ><input
                         type="checkbox"
+                        name="packed"
+                        value="${e(p.id)}"
                         data-packing="${e(p.id)}"
                         ${p.packed ? "checked" : ""}
                       /><span>${e(p.title)}</span></label
