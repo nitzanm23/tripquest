@@ -105,7 +105,7 @@ flowchart LR
 
 ## 🧪 Testing
 
-The project has **75 tests** written with [Vitest](https://vitest.dev/), which runs the TypeScript sources directly through Vite. Most suites run in Node; the app tests load the real page into a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom)) and use it like a visitor:
+The project has **75 tests** written with [Vitest](https://vitest.dev/), which runs the TypeScript sources directly through Vite. Most suites run in Node; the app tests load the real page into a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom), chosen over jsdom because it implements the native `<dialog>` methods `showModal()` and `close()` that the app uses) and use it like a visitor:
 
 ```bash
 npm test
