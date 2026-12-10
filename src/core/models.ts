@@ -296,7 +296,9 @@ export const defaultProfile: Profile = {
 };
 
 // --- Itinerary and budget rules ---
-/** Where `today` falls relative to the trip: "Starts in 3 days", "Day 2 of 4", or "Trip completed". */
+/**
+ * Where `today` falls relative to the trip: "Starts in 3 days", "Day 2 of 4", or "Trip completed".
+ */
 export function tripStatus(
   trip: Pick<Trip, "start" | "end">,
   today: string,
