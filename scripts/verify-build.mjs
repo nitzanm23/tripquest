@@ -54,7 +54,7 @@ assert.ok(
 );
 
 // --- Service worker ---
-// The app shell answers page addresses only; sitemap.xml and other files must come from the server
+// The app shell answers page addresses only. Files like sitemap.xml must come from the server
 assert.ok(
   readFileSync("dist/sw.js", "utf8").includes("denylist"),
   "The service worker would answer sitemap.xml with the app shell",
@@ -76,7 +76,7 @@ for (const { file } of Object.values(sources))
     );
 
 // --- Font ---
-// Manrope is bundled from Fontsource; without it the app falls back to a system font
+// Manrope is bundled from Fontsource. Without it the app falls back to a system font
 const fonts = readdirSync("dist/assets").filter((file) =>
   file.endsWith(".woff2"),
 );

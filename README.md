@@ -49,7 +49,7 @@ It is built with a full toolchain: Vite, strict TypeScript, Zod schemas for ever
 1. Choose **Explore as a guest**, or create a local account to keep your trips separate on this browser.
 2. Press **New adventure**, search for a city, and set the dates and number of travelers.
 3. Add activities to each day: a time, a category, a cost estimate, notes, and an optional map pin.
-4. Open the **Budget**, **Packing**, **Map**, and **Notes** tabs; the forecast and the currency converter sit beside the plan.
+4. Open the **Budget**, **Packing**, **Map**, and **Notes** tabs. The forecast and the currency converter sit beside the plan.
 5. Export the itinerary to your calendar (`.ics`), print it, or download a backup of the whole workspace.
 
 ---
@@ -58,7 +58,7 @@ It is built with a full toolchain: Vite, strict TypeScript, Zod schemas for ever
 
 - **Trips:** Create, edit, duplicate, archive, and restore trips of 1 to 60 days for up to 50 travelers, with one of eight destination covers or your own photo. The trip header counts down to departure ("Starts in 3 days"), then shows the day of the trip ("Day 2 of 4").
 - **Daily itinerary:** Timed activities with categories, notes, costs, and a done state. Reorder them by drag and drop, or with buttons that also work from the keyboard, and move them between days.
-- **Multi-city routes:** Add more cities with their own dates; each day then shows the right city's forecast and timezone.
+- **Multi-city routes:** Add more cities with their own dates. Each day then shows the right city's forecast and timezone.
 - **Budget and expenses:** A planned budget per category with per-person and per-day figures, plus a separate list of what was actually paid.
 - **Live data:** City search and a 16-day forecast from Open-Meteo, and reference exchange rates from Frankfurter. Saved responses keep working offline and show when they were fetched.
 - **Maps:** Leaflet maps of the trip's cities and activities, and a pin picker in the activity form.
@@ -71,11 +71,11 @@ It is built with a full toolchain: Vite, strict TypeScript, Zod schemas for ever
 ## 🧠 Technical Highlights
 
 - **Every saved byte is validated:** Trips, accounts, backups, and API responses all pass Zod schemas before the app uses them. If the saved workspace is invalid, the app blocks automatic saves and offers recovery instead of overwriting it.
-- **Save first, then render:** Every action changes a copy of the workspace and saves it; the screen updates only after the save succeeds. A full storage quota shows a message and leaves the previous data untouched.
+- **Save first, then render:** Every action changes a copy of the workspace and saves it. The screen updates only after the save succeeds. A full storage quota shows a message and leaves the previous data untouched.
 - **Local accounts with a slow hash:** Passwords are hashed with PBKDF2-SHA-256 (600,000 iterations, a random salt per account) through the Web Crypto API, and only the hash is saved. Sessions last 12 hours, or 7 days with "Remember me". It is a demonstration, not a security boundary: a real product would verify passwords on a server.
 - **Resilient network code:** Requests have a 12-second timeout, a new search cancels the previous one, responses are validated, and a failed request falls back to the last saved copy with its date.
 - **Correct dates and times:** Calendar export uses each day's destination timezone and rejects a time that falls in a daylight-saving gap instead of shifting it silently.
-- **Photos without bloat:** Uploaded covers are decoded, resized to 1600 px, re-encoded as WebP, and stored in IndexedDB per owner; backups include them.
+- **Photos without bloat:** Uploaded covers are decoded, resized to 1600 px, re-encoded as WebP, and stored in IndexedDB per owner. Backups include them.
 - **Safe rendering:** Views are template strings, and every user value is escaped before it enters the HTML. Only the Lucide icons in use end up in the bundle.
 - **One origin, many projects:** Storage keys follow the `tripquest:<name>:v1` convention because my projects share one GitHub Pages origin.
 
@@ -93,19 +93,19 @@ flowchart LR
     ui --> core
 ```
 
-| Layer       | Responsibility                                                                | Touches the DOM |
-| ----------- | ----------------------------------------------------------------------------- | :-------------: |
-| `core/`     | Zod schemas and pure rules for trips, dates, and budgets; destinations; keys  |       No        |
-| `services/` | Browser storage, local accounts, IndexedDB photos, live data, calendar export |       No        |
-| `ui/`       | HTML for every view and dialog, escaping, formatting, and icons               |       Yes       |
-| `features/` | Maps, the account dialog, destination search, travel tools, theme, and PWA    |       Yes       |
-| `app/`      | Workspace state and every user action, saved before the screen updates        |       Yes       |
+| Layer       | Responsibility                                                                               | Touches the DOM |
+| ----------- | -------------------------------------------------------------------------------------------- | :-------------: |
+| `core/`     | Zod schemas and pure rules for trips, dates, and budgets, plus destinations and storage keys |       No        |
+| `services/` | Browser storage, local accounts, IndexedDB photos, live data, calendar export                |       No        |
+| `ui/`       | HTML for every view and dialog, escaping, formatting, and icons                              |       Yes       |
+| `features/` | Maps, the account dialog, destination search, travel tools, theme, and PWA                   |       Yes       |
+| `app/`      | Workspace state and every user action, saved before the screen updates                       |       Yes       |
 
 ---
 
 ## 🧪 Testing
 
-The project has **75 tests** written with [Vitest](https://vitest.dev/), which runs the TypeScript sources directly through Vite. Most suites run in Node; the app tests load the real page into a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom), chosen over jsdom because it implements the native `<dialog>` methods `showModal()` and `close()` that the app uses) and use it like a visitor:
+The project has **75 tests** written with [Vitest](https://vitest.dev/), which runs the TypeScript sources directly through Vite. Most suites run in Node. The app tests load the real page into a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom), chosen over jsdom because it implements the native `<dialog>` methods `showModal()` and `close()` that the app uses) and use it like a visitor:
 
 ```bash
 npm test
@@ -130,7 +130,7 @@ npm test
 
 ## 🧰 Tech Stack
 
-- **TypeScript 6.0 (strict)** and **Vite 8:** no UI framework; views are escaped template strings
+- **TypeScript 6.0 (strict)** and **Vite 8:** no UI framework, so views are escaped template strings
 - **Zod 4:** schemas for saved data, backups, and API responses
 - **Leaflet 1.9** with OpenStreetMap tiles
 - **vite-plugin-pwa (Workbox):** manifest, precached app shell, update prompt
@@ -238,7 +238,7 @@ Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): `npm run 
 
 - **Artwork:** The logo and app icons are my own design.
 - **Photos:** The eight destination covers are from [Unsplash](https://unsplash.com/license) and were converted to WebP. Their sources are listed in [`public/image-sources.json`](public/image-sources.json) and in the app's About dialog.
-- **Data:** Forecasts and city search by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, with location data from [GeoNames](https://www.geonames.org/)); reference exchange rates by [Frankfurter](https://frankfurter.dev/); map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL).
+- **Data:** Forecasts and city search by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, with location data from [GeoNames](https://www.geonames.org/). Reference exchange rates by [Frankfurter](https://frankfurter.dev/). Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL).
 - **Font, icons & libraries:** Manrope (OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/fonts/manrope)), Lucide (ISC), Leaflet (BSD-2-Clause), Zod (MIT).
 - **License:** My own code is released under the [MIT License](LICENSE). Third-party assets above keep their own terms.
 

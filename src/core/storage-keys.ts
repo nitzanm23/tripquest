@@ -7,7 +7,7 @@
  */
 
 export const STORAGE_KEYS = {
-  /** Logical workspace key; scopedStorage() maps it to the signed-in owner's key. */
+  /** The logical workspace key, which scopedStorage() maps to the signed-in owner's key. */
   workspace: "tripquest:workspace:v1",
   accounts: "tripquest:accounts:v1",
   session: "tripquest:session:v1",

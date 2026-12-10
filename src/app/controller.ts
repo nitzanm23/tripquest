@@ -2,7 +2,7 @@
  * TripQuest: app controller.
  *
  * Owns the workspace state and every user action: entry and accounts, trips, activities, budgets,
- * packing, notes, maps, backups, and the PWA. A change is made on a copy and saved first; the
+ * packing, notes, maps, backups, and the PWA. A change is made on a copy and saved first. The
  * screen updates only after the save succeeds.
  */
 
@@ -323,7 +323,7 @@ export function startApp(): void {
 
   // --- Backups and calendar ---
   /**
-   * Downloads trips, preferences, and covers as JSON; invalid saved data is exported raw for
+   * Downloads trips, preferences, and covers as JSON. Invalid saved data is exported raw for
    * repair.
    */
   function exportBackup(): void {
@@ -404,7 +404,7 @@ export function startApp(): void {
       notify(
         trip.activities.every((a) => destinationForDay(trip, a.date).timezone)
           ? "Calendar exported with destination timezone."
-          : "Calendar exported. Some destinations have no timezone; those event times are local to your calendar.",
+          : "Calendar exported. Some destinations have no timezone. Those event times are local to your calendar.",
       );
     } catch (error) {
       notify(

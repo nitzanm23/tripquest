@@ -33,7 +33,7 @@ export interface LoadResult {
 
 // --- Load and save ---
 /**
- * Loads and validates the saved workspace. Missing data starts from the sample trip; invalid data
+ * Loads and validates the saved workspace. Missing data starts from the sample trip. Invalid data
  * is reported and `blocked` stops automatic saves.
  */
 export function loadWorkspace(

@@ -15,7 +15,7 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     files: ["**/*.{ts,js,mjs}"],
-    // Node globals for tests, scripts, and config files; browser globals only for the app (src/)
+    // Node globals for tests, scripts, and config files. Browser globals only for the app (src/)
     languageOptions: { globals: globals.node },
     rules: {
       "@typescript-eslint/no-unused-vars": [

@@ -2,7 +2,7 @@
  * TripQuest: local accounts.
  *
  * Registration, sign-in, remembered sessions, and the guest workspace. Passwords are hashed with
- * PBKDF2-SHA-256 (600,000 iterations, a random salt per account); only the hash is saved. This is
+ * PBKDF2-SHA-256 (600,000 iterations, a random salt per account). Only the hash is saved. This is
  * a browser demonstration, not a server security boundary.
  */
 

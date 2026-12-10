@@ -406,7 +406,7 @@ export function primaryDays(
 }
 
 /**
- * Adds or updates an activity. An edit on the same day keeps its position; a new day puts it last.
+ * Adds or updates an activity. An edit on the same day keeps its position. A new day puts it last.
  */
 export function saveActivity(trip: Trip, activity: Activity): Trip {
   const previous = trip.activities.find((a) => a.id === activity.id);
